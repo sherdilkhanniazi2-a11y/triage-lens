@@ -1,0 +1,26 @@
+modules:
+  jira:issuePanel:
+    - key: triage-lens-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Triage Lens
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  # NOTE: placeholder — `forge register` (needs Sherdil's Atlassian account)
+  # replaces this with the real app id. Do NOT deploy with this value.
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
